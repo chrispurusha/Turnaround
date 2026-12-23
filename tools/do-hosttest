@@ -1,0 +1,12 @@
+#!/bin/zsh
+# Builds and runs tools/taHostTest.c: the plug-in's own code driven as a host drives it, native, no install.
+set -e
+HERE="${0:A:h:h}"
+SL="${SYNTHLIB_DIR:-$HERE/../SynthLib}"
+"$SL/do-build" >/dev/null
+mkdir -p "$HERE/build"
+clang -O1 -g -fsanitize=address,undefined -std=gnu11 -Wall -Wextra -I"$SL/plugin" -I"$SL/src" -I"$SL/ThirdParty/glfw/include" -I"$SL/ThirdParty/freetype/include" -I"$HERE/plugin" -I"$HERE/src" \
+      "$HERE"/tools/taHostTest.c "$HERE"/plugin/*.c "$HERE"/src/*.c "$SL/build/libSynthLib.a" "$SL/build/libfreetype.a" \
+      -framework CoreFoundation -framework CoreAudio -framework CoreMIDI -framework Cocoa -framework Metal -framework QuartzCore -framework Accelerate \
+      -lc++ -o "$HERE/build/taHostTest"
+"$HERE/build/taHostTest"

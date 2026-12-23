@@ -1,0 +1,7 @@
+#!/bin/zsh
+# Builds and runs tools/taTest.c: the engine alone, native, with the sanitizers on.
+set -e
+HERE="${0:A:h:h}"
+mkdir -p "$HERE/build"
+clang -std=gnu11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined -I"$HERE/src" "$HERE/tools/taTest.c" "$HERE/src/taEngine.c" -lm -o "$HERE/build/taTest"
+"$HERE/build/taTest"

@@ -2,6 +2,9 @@
 
 Fills at the end of a phrase, for a DAW: an effect plug-in, VST3 and Audio Unit, for macOS.
 
+**The easiest way to install it is with [ChrisPurushaInstaller](https://github.com/chrispurusha/ChrisPurushaInstaller)**, for macOS. That also keeps it up to date, and can remove it.
+The downloads are on the [releases page](https://github.com/chrispurusha/Turnaround/releases).
+
 Every 16 bars (or 4, 8, 32) it plays a fill drawn at random from the kinds you leave on, and never leads with the same kind twice running.
 
 | Fill | What it does |

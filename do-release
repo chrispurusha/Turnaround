@@ -1,0 +1,76 @@
+#!/bin/zsh
+#
+# do-release - builds Turnaround for a Mac release, universal: the VST3 and the Audio Unit, into Turnaround-<version>.dmg.
+#
+#   ./do-release beta|patch|minor|major|final   the next version, from the newest tag
+#   ./do-release 0.9.0-rc1                      a version as given; none reuses the newest tag
+#   ./do-release beta ~/tmp                     into a different directory (default: the Desktop)
+#
+# Never creates or pushes the tag. Needs the VST3 SDK. The version, the builds, the checks and the packing are
+# ../SynthLib/tools/release.zsh.
+
+set -e
+cd ${0:a:h}
+source ../SynthLib/tools/release.zsh
+
+release_begin Turnaround "$@"
+release_mac_plugins .
+release_plugin_licences
+cp LICENSE "$RELEASE_DIR/LICENSE.txt"
+
+release_read_me <<EOF
+$PRODUCT $VERSION_CLEAN
+======================
+
+Turnaround is an effect plug-in that plays a random fill at the end of every 16
+bars (or 4, 8, 32): the kick or bass drops out, the snare rolls, the sound
+stutters, a sweep or a riser climbs to the line. It needs macOS 12 or later,
+Apple Silicon or Intel, and a DAW that loads VST3s or Audio Units.
+
+  Turnaround.vst3       the VST3        - Ableton Live, Bitwig, Cubase, Reaper...
+  Turnaround.component  the Audio Unit  - Logic, GarageBand, MainStage...
+
+Either will do; you need not install both.
+
+STEP 1 - INSTALL
+
+ChrisPurushaInstaller does steps 1 and 2 for you, and updates it later:
+https://github.com/chrispurusha/ChrisPurushaInstaller/releases
+
+By hand: in Finder choose Go > Go to Folder, enter the folder below, and drag the
+plug-in from this window into it.
+
+    Turnaround.vst3        /Library/Audio/Plug-Ins/VST3
+    Turnaround.component   /Library/Audio/Plug-Ins/Components
+
+STEP 2 - UNLOCK
+
+The plug-in is not notarized by Apple, so macOS blocks it and your DAW may simply
+not list it. Open Terminal and run the line for each one you installed:
+
+    xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3/Turnaround.vst3
+    xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/Components/Turnaround.component
+
+They print nothing if they worked. Do it again after each update. Then rescan
+plug-ins in your DAW, or restart it. It is an effect, by Chris Purusha.
+
+USING IT
+
+The quick way: put one copy on the whole mix. It plays every kind of fill itself.
+
+The better way: put a copy on each track and set Track to what it carries - Kick,
+Bass, Snare, Drums, Music, or Riser on an empty audio track. Copies with Link on
+share the PHRASE and FILLS settings, and all play the same fill at the same bar.
+
+Do not use both ways together, or the fills are played twice.
+
+Bars are counted from the start of the song; Offset moves the line. Help, at the
+top of the plug-in's window, says more, including how a riser can move a dial on
+another plug-in.
+
+Turnaround is free software under the GNU General Public License v3: LICENSE.txt.
+Portions of this software are copyright (C) The FreeType Project
+(www.freetype.org). All rights reserved. See Licences.
+EOF
+release_pack
+release_tag_hint

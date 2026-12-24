@@ -14,6 +14,11 @@ Every 16 bars (or 4, 8, 32) it plays a fill drawn at random from the kinds you l
 | Riser | noise climbing to the line, and a MIDI controller to move another plug-in |
 | Full Stop | silence for the last beat |
 
+## Install
+
+Download the `.dmg` from [Releases](https://github.com/chrispurusha/Turnaround/releases) and follow its "Read Me First.txt", or use
+[ChrisPurushaInstaller](https://github.com/chrispurusha/ChrisPurushaInstaller). It is a beta: see the release's known issues.
+
 ## Use
 
 **The quick way:** put one copy on the whole mix. It plays every kind itself, cutting the lows where a kick or bass would drop out.
@@ -42,6 +47,7 @@ macOS 12 or later. [SynthLib](https://github.com/chrispurusha/SynthLib) must be 
 ./do-plugin au       # one format
 tools/do-test        # the engine, offline
 tools/do-hosttest    # the plug-in's own code, as a host drives it
+./do-release beta    # the .dmg, on the Desktop
 ```
 
 GPLv3, see `LICENSE` and `THIRD_PARTY.md`.

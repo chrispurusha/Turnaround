@@ -1,0 +1,49 @@
+Turnaround for Linux (experimental)
+===================================
+
+WHAT IS IN HERE
+
+  Turnaround.vst3 the VST3 plug-in
+  LICENSE         the GNU General Public License, version 3
+  Licences/       the licences of what it uses
+
+Turnaround is an effect plug-in that plays a random fill at the end of every 16
+bars (or 4, 8, 32): the kick or bass drops out, the snare rolls, the sound
+stutters, a sweep or a riser climbs to the line. Help, at the top of its window,
+says how to use it.
+
+INSTALLING
+
+ChrisPurushaInstaller does this for you, and updates it later:
+https://github.com/chrispurusha/ChrisPurushaInstaller/releases
+
+By hand: the .vst3 is a FOLDER holding the builds for both kinds of machine; the
+host picks its own. Copy it, whole, into ~/.vst3 and rescan the plug-ins:
+
+  mkdir -p ~/.vst3
+  cp -r Turnaround.vst3 ~/.vst3/
+
+WHAT IT NEEDS
+
+A VST3 host, and:
+
+A desktop with X11 or XWayland (any current Ubuntu, Debian or Fedora desktop),
+OpenGL, and glibc 2.31 or later: Ubuntu 20.04, Debian 11, Fedora 32 and
+anything newer. Most desktops have all of it already. If something is missing,
+on Ubuntu or Debian:
+
+  sudo apt install libgl1 libx11-6 fonts-liberation
+
+The text is drawn in Arial if it is installed, otherwise in Liberation Sans or
+DejaVu Sans.
+
+HOW FAR IT HAS BEEN TRIED
+
+@TA@
+LICENCES
+
+Turnaround is free software under the GNU General Public License version 3:
+https://github.com/chrispurusha/Turnaround . It uses FreeType (FTL) and Steinberg's
+VST3 SDK (MIT); their licences are in the Licences folder. Portions of this
+software are copyright (C) The FreeType Project (www.freetype.org). All rights
+reserved. VST is a trademark of Steinberg Media Technologies GmbH.

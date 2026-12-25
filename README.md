@@ -1,6 +1,6 @@
 # Turnaround
 
-Fills at the end of a phrase, for a DAW: an effect plug-in, VST3 and Audio Unit, for macOS.
+Fills at the end of a phrase, for a DAW: an effect plug-in, VST3 and Audio Unit for macOS, and (experimentally) VST3 for Linux.
 
 **The easiest way to install it is with [ChrisPurushaInstaller](https://github.com/chrispurusha/ChrisPurushaInstaller)**, for macOS. That also keeps it up to date, and can remove it.
 The downloads are on the [releases page](https://github.com/chrispurusha/Turnaround/releases).
@@ -21,6 +21,8 @@ Every 16 bars (or 4, 8, 32) it plays a fill drawn at random from the kinds you l
 
 Download the `.dmg` from [Releases](https://github.com/chrispurusha/Turnaround/releases) and follow its "Read Me First.txt", or use
 [ChrisPurushaInstaller](https://github.com/chrispurusha/ChrisPurushaInstaller). It is a beta: see the release's known issues.
+
+**Linux** (experimental): the `-linux.tar.gz`, for Intel or AMD and for ARM. The riser's MIDI Out is on the Mac only.
 
 ## Use
 
@@ -50,7 +52,7 @@ macOS 12 or later. [SynthLib](https://github.com/chrispurusha/SynthLib) must be 
 ./do-plugin au       # one format
 tools/do-test        # the engine, offline
 tools/do-hosttest    # the plug-in's own code, as a host drives it
-./do-release beta    # the .dmg, on the Desktop
+./do-release beta    # the .dmg and the Linux .tar.gz, on the Desktop
 ```
 
 GPLv3, see `LICENSE` and `THIRD_PARTY.md`.

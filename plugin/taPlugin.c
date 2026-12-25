@@ -390,7 +390,12 @@ static void ta_plugin_set_state(void * inst, const void * data, size_t len) {
 #define STRIP_TOP       (52.0)
 #define STRIP_H         (58.0)
 #define SECTIONS_TOP    (STRIP_TOP + STRIP_H + 14.0)
+#if defined (__linux__)
+#include "synthlibFontLinux.h"
+#define FONT_PATH       (synthlib_linux_font_path())
+#else
 #define FONT_PATH       "/System/Library/Fonts/Supplemental/Arial.ttf"
+#endif
 
 #define PICK(id, label, last, names)       {id, label, eSynthLibControlChoice, last, 0.0, 1.0, NULL, names, {0, 0, 0}}
 #define DIAL(id, label, steps, low, by)    {id, label, eSynthLibControlDial, steps, low, by, NULL, NULL, {0, 0, 0}}

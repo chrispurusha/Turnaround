@@ -6,6 +6,7 @@
 #   ./do-release 0.9.0-rc1                      a version as given; none reuses the newest tag
 #   ./do-release beta ~/tmp                     into a different directory (default: the Desktop)
 #
+# Then ./do-release-linux at the same version; TURNAROUND_RELEASE_SKIP_LINUX=1 leaves it out.
 # Never creates or pushes the tag. Needs the VST3 SDK. The version, the builds, the checks and the packing are
 # ../SynthLib/tools/release.zsh.
 
@@ -73,4 +74,4 @@ Portions of this software are copyright (C) The FreeType Project
 (www.freetype.org). All rights reserved. See Licences.
 EOF
 release_pack
-release_tag_hint
+release_others TURNAROUND linux

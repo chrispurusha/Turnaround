@@ -56,3 +56,7 @@ tools/do-hosttest    # the plug-in's own code, as a host drives it
 ```
 
 GPLv3, see `LICENSE` and `THIRD_PARTY.md`.
+
+## Support
+
+If this is useful to you, you can [buy me a coffee](https://www.buymeacoffee.com/chrispurusha).

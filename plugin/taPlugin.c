@@ -29,7 +29,9 @@
 #include "synthlibDefs.h"
 #include "synthlibPanelView.h"
 #include "synthlibPanelUi.h"
+#include "tooltip.h"
 #include "taEngine.h"
+#include "taHelp.h"
 #include "taMenu.h"
 #include "taSet.h"
 
@@ -556,6 +558,8 @@ static void panel_strip(void * user) {
     }
     set_rgb_colour((tRgb)COLOUR_PHRASE);
     render_rectangle(mainArea, (tRectangle){{bar.coord.x, bar.coord.y + 4.0}, {at * bar.size.w, bar.size.h - 8.0}});
+    tooltip_at((tRectangle){{MARGIN, STRIP_TOP}, {width, STRIP_H}},
+               "The phrase going by\nThe thin line is how far through the phrase the song is, and the block at the end is the fill. Above it, what the next fill is and how many bars away.");
 }
 
 static const tSynthLibPanelUi    gPanelUi = {
@@ -568,6 +572,8 @@ static const tSynthLibPanelUi    gPanelUi = {
     .sectionCount = COUNT(kSections),
     .paramCount   = kParamCount,
     .menuBar      = gTaMenuBar,
+    .help         = kTaHelp,
+    .helpCount    = COUNT(kTaHelp),
     .hooks        = {.drawBefore = panel_strip, .units = panel_units, .lit = panel_lit, .warning = panel_warning},
 };
 
